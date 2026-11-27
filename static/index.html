@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LightPrompt — Create with a little light</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="main-workspace" data-name="MainWorkspace">
+      <header class="app-header" data-name="AppHeader">
+        <div class="app-brand">
+          <h1 class="app-title">LightPrompt</h1>
+          <p class="app-subtitle">Create with a little light</p>
+        </div>
+        <div class="app-logo-icon" data-name="AppLogoIcon" aria-hidden="true">
+          <span>LP</span>
+        </div>
+      </header>
+
+      <main class="content-grid" data-name="ContentGrid">
+        <section class="pane image-studio-pane" data-name="ImageStudioPane" aria-label="Image studio">
+          <div class="studio-toolbar">
+            <h2 class="pane-title">Image studio</h2>
+            <div class="toolbar-actions">
+              <button type="button" id="variationBtn" class="btn btn-secondary">
+                Generate variation
+              </button>
+              <button type="button" id="downloadBtn" class="btn btn-secondary">
+                Download image
+              </button>
+            </div>
+          </div>
+
+          <div class="image-output-canvas" data-name="ImageOutputCanvas">
+            <div class="image-frame">
+              <img
+                id="outputImage"
+                src="/static/assets/initial-botanical.png"
+                alt="Generated image output"
+              />
+            </div>
+            <div id="canvasOverlay" class="canvas-overlay" hidden aria-live="polite">
+              <div class="spinner" aria-hidden="true"></div>
+              <p id="canvasStatusText" class="canvas-status-text">
+                Generating image with SDXL…
+              </p>
+            </div>
+          </div>
+
+          <div class="prompt-input-box" data-name="PromptInputBox">
+            <label for="imagePromptInput" class="field-label">Image prompt</label>
+            <textarea
+              id="imagePromptInput"
+              class="prompt-textarea"
+              rows="3"
+              placeholder="Describe the image you want to generate…"
+            >Minimalist vintage botanical illustration of wild lavender and chamomile stems, delicate watercolor washes with fine ink linework.</textarea>
+            <div class="generation-controls">
+              <p id="imageMetaText" class="meta-text" aria-live="polite">Square · 1 image</p>
+              <button type="button" id="generateBtn" class="btn btn-primary">
+                Generate image
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="pane chat-pane" data-name="ChatPane" aria-label="Prompt assistant">
+          <div class="chat-header">
+            <h2 class="pane-title">Prompt assistant</h2>
+            <p class="chat-subtitle">Turn an idea into an image-ready prompt.</p>
+          </div>
+
+          <div id="chatHistory" class="chat-history-feed" data-name="ChatHistoryFeed" aria-live="polite">
+            <article class="chat-bubble chat-bubble-user" data-example="true">
+              <span class="bubble-author">You</span>
+              <p class="bubble-text">Give me an image prompt for flowers.</p>
+            </article>
+
+            <article class="chat-bubble chat-bubble-assistant" data-example="true">
+              <span class="bubble-author bubble-author-accent">Assistant</span>
+              <p class="bubble-text">Minimalist vintage botanical illustration of wild lavender and chamomile stems, delicate watercolor washes with fine ink linework.</p>
+              <button type="button" class="btn btn-secondary use-prompt-btn">
+                Use this prompt
+              </button>
+            </article>
+          </div>
+
+          <div class="chat-composer-bar" data-name="ChatComposerBar">
+            <label for="chatInput" class="field-label">Message assistant</label>
+            <textarea
+              id="chatInput"
+              class="chat-textarea"
+              rows="2"
+              placeholder="Describe your idea or ask for a change…"
+            ></textarea>
+            <div class="chat-send-controls">
+              <p id="chatHint" class="chat-hint" aria-live="polite">
+                Enter to send · Shift + Enter for a new line
+              </p>
+              <button
+                type="button"
+                id="micBtn"
+                class="btn btn-icon"
+                aria-label="Speak to transcribe"
+                title="Click to speak"
+              >
+                <svg
+                  class="mic-icon"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" x2="12" y1="19" y2="22" />
+                </svg>
+                <svg
+                  class="stop-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <rect x="6" y="6" width="12" height="12" rx="2" />
+                </svg>
+              </button>
+              <button type="button" id="sendBtn" class="btn btn-primary">Send</button>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
